@@ -195,23 +195,58 @@
 
     <script src="script.js"></script>
 
-    <button id="boton-desplegable" class="btn-flotante" aria-label="Abrir chat">
+    <button id="boton-icono-chat" onclick="toggleChat()">
   💬
 </button>
 
-<div id="contenedor-chat" class="caja-flotante oculto">  
-<div id="bot-chat" style="position:fixed; bottom:20px; right:20px; width:320px; border:1px solid #ddd; border-radius:12px; background:#fff; box-shadow:0 4px 15px rgba(0,0,0,0.15); font-family:sans-serif; overflow:hidden; z-index:9999;"> 
-  <div style="background:#0088cc; color:#fff; padding:12px 15px; font-weight:bold;">Chat con mi Bot</div>
-  <div id="chat-box" style="height:260px; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; font-size:14px;">
+<div id="contenedor-chat" class="chat-cerrado">  
+<div id="bot-chat" style="position:fixed; bottom:90px; right:20px; width:320px; border:1px solid #ddd; border-radius:12px; background:#fff; box-shadow:0 5px 20px rgba(0,0,0,0.2); overflow:hidden; z-index:9998;">
+    
+  <div style="background:#0088cc; color:#fff; padding:12px 15px; font-weight:bold; display:flex; justify-content:space-between; align-items:center;">
+  <span>Chat con mi Bot estimado</span>    
+  <span onclick="togglechat()" style="cursor:pointer; font-size:16px;">✖</span>
+  </div>
+
+    
+ <div id="chat-box" style="height:260px; overflow-y:auto; padding:12px; display:flex; flex-direction:column; gap:8px; font-size:14px;">
     <div style="background:#f1f1f1; color:#222; padding:8px 12px; border-radius:8px; align-self:flex-start; max-width:85%;">
       ¡Hola! Escribe: <b>hola</b>, <b>gustos</b> o <b>contacto</b>.
     </div>
-  </div>
+    </div>
+    
   <form id="chat-form" style="display:flex; border-top:1px solid #eee;">
     <input type="text" id="user-msg" placeholder="Escribe un mensaje..." required style="flex:1; border:none; padding:10px; outline:none; font-size:14px;">
     <button type="submit" style="background:#0088cc; color:#fff; border:none; padding:0 16px; cursor:pointer; font-weight:bold;">Enviar</button>
   </form>
+    
 </div>
+</div>
+
+    //Estilos y scripts de apertura
+    
+    <style>
+  #boton-icono-chat {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #0088cc;
+    color: white;
+    font-size: 26px;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    z-index: 9999;
+  }
+
+  .chat-cerrado {
+    display: none !important;
+  }
+</style>
+    
+    
 
     
 
@@ -221,12 +256,13 @@
   const chatBox = document.getElementById('chat-box');
   const chatForm = document.getElementById('chat-form');
   const userInput = document.getElementById('user-msg');
-  const botonDesplegable = document.getElementById('boton-desplegable');
-  const contenedorChat = document.getElementById('contenedor-chat');
+  const botonIcono = document.getElementById('boton-icono-chat');
+   const contenedorChat = document.getElementById('contenedor-chat');
 
-  botonDesplegable.addEventListener('click', () => {
-    contenedorChat.classList.toggle('oculto');
-  });
+function toggleChat() {
+    contenedorChat.classList.toggle('chat-cerrado');
+    botonIcono.innerHTML = contenedorChat.classList.contains('chat-cerrado') ? '💬' : '✖';
+}
         
 
   function appendMessage(text, isUser) {
